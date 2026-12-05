@@ -39,7 +39,6 @@ import {
   trackCategoryFilter,
   trackLogin,
   trackLoginGateShown,
-  trackPageView,
   trackSearch,
   trackShareVideo,
   trackVideoPlay,
@@ -133,12 +132,9 @@ export default function App() {
     queuedRef.current = queuedForLogin;
   }, [queuedForLogin]);
 
-  // Initialize Google Analytics 4 once on mount
+  // Initialize Google Analytics 4 once on mount (gtag config sends the initial page_view automatically)
   useEffect(() => {
-    const initialized = initAnalytics();
-    if (initialized) {
-      trackPageView(window.location.pathname, DEFAULT_PAGE_TITLE);
-    }
+    initAnalytics();
   }, []);
 
   // Update browser tab title dynamically
