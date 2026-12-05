@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --radflix-bg: #070b14;
+  --radflix-surface: #0b1120;
+  --radflix-red: #e50914;
+  --radflix-cyan: #22d3ee;
+  --radflix-sky: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--radflix-bg);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--radflix-bg);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom sleek horizontal scrollbar for Netflix-style rows */
+.radflix-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+
+.radflix-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.radflix-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.radflix-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+
+.radflix-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* Subtle medical imaging grid background */
+.radflix-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(229, 9, 20, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.15), transparent 46%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
