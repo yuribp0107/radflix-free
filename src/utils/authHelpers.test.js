@@ -73,19 +73,38 @@ describe("authHelpers", () => {
       ).toBeNull();
     });
 
-    it("returns actionable Spanish messages including Authorized domains hint", () => {
+    it("returns actionable Spanish messages for known codes, referrer/app-check blocks, and fallback code", () => {
+      expect(
+        formatAuthSignInError({
+          code: "auth/requests-from-referer-https://yuribp0107.github.io-are-blocked.",
+        })
+      ).toContain("referentes HTTP");
+      expect(
+        formatAuthSignInError({
+          message: "Firebase: Error (auth/requests-from-referer-blocked).",
+        })
+      ).toContain("yuribp0107.github.io");
+      expect(
+        formatAuthSignInError({ code: "auth/firebase-app-check-token-is-invalid" })
+      ).toContain("App Check");
       expect(
         formatAuthSignInError({ code: "auth/operation-not-allowed" })
-      ).toContain("Google Sign-In");
+      ).toContain("Método de acceso");
       expect(
         formatAuthSignInError({ code: "auth/unauthorized-domain" })
-      ).toContain("Authorized domains");
+      ).toContain("Dominios autorizados");
+      expect(
+        formatAuthSignInError({ code: "auth/internal-error" })
+      ).toContain("auth/internal-error");
       expect(
         formatAuthSignInError({ code: "auth/network-request-failed" })
       ).toContain("Error de conexión");
       expect(formatAuthSignInError({ code: "auth/popup-blocked" })).toContain(
         "ventana emergente"
       );
+      expect(
+        formatAuthSignInError({ code: "auth/some-custom-code" })
+      ).toContain("(auth/some-custom-code)");
       expect(IN_APP_BROWSER_MESSAGE).toContain("Abrir en Chrome");
     });
   });

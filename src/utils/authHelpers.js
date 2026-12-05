@@ -32,18 +32,34 @@ export function shouldUseAuthRedirectFallback(err) {
  * Returns null when the user intentionally closed or cancelled the popup.
  */
 export function formatAuthSignInError(err) {
-  const code = err?.code;
+  const code = String(err?.code || "");
+  const rawMessage = String(err?.message || "");
   if (
     code === "auth/popup-closed-by-user" ||
     code === "auth/cancelled-popup-request"
   ) {
     return null;
   }
+  if (
+    code.includes("requests-from-referer") ||
+    rawMessage.includes("requests-from-referer")
+  ) {
+    return "La clave API de Firebase bloqueó este dominio por restricción de referentes HTTP (Google Cloud Console → APIs y servicios → Credenciales). Agrega https://yuribp0107.github.io/* a la clave o usa un proyecto Firebase propio para RadFlix Free.";
+  }
+  if (
+    code === "auth/firebase-app-check-token-is-invalid" ||
+    code === "auth/invalid-app-credential"
+  ) {
+    return `Firebase App Check bloqueó el acceso desde este dominio (${code}). Usa un proyecto Firebase separado para RadFlix Free o registra este dominio en App Check.`;
+  }
   if (code === "auth/operation-not-allowed") {
-    return "Falta activar el proveedor Google Sign-In en Firebase Console -> Authentication -> Sign-in method.";
+    return "Falta activar el proveedor Google en Firebase Console → Authentication → Método de acceso.";
   }
   if (code === "auth/unauthorized-domain") {
-    return "Este dominio no está autorizado en Firebase Authentication. Agrégalo en Firebase Console -> Authentication -> Settings -> Authorized domains.";
+    return "Este dominio no está autorizado en Firebase. Agrégalo en Firebase Console → Authentication → Configuración → Dominios autorizados (yuribp0107.github.io).";
+  }
+  if (code === "auth/internal-error") {
+    return "Error interno al conectar con Google (auth/internal-error). Verifica las restricciones de la clave API en Google Cloud Console o desactiva el bloqueo de rastreo/popups para este sitio e intenta nuevamente.";
   }
   if (code === "auth/network-request-failed") {
     return "Error de conexión al intentar iniciar sesión. Verifica tu internet e intenta nuevamente.";
@@ -54,5 +70,7 @@ export function formatAuthSignInError(err) {
   if (code === "auth/web-storage-unsupported") {
     return "Tu navegador tiene bloqueado el almacenamiento necesario para iniciar sesión. Prueba abriendo RadFlix Free en Chrome o Safari fuera de modo privado estricto.";
   }
-  return "No se pudo iniciar sesión con Google. Si abriste el enlace desde WhatsApp, Instagram u otra app, ábrelo en Chrome o Safari e intenta nuevamente.";
+  return code
+    ? `No se pudo iniciar sesión con Google (${code}). Si abriste el enlace desde WhatsApp, Instagram u otra app, ábrelo en Chrome o Safari e intenta nuevamente.`
+    : "No se pudo iniciar sesión con Google. Si abriste el enlace desde WhatsApp, Instagram u otra app, ábrelo en Chrome o Safari e intenta nuevamente.";
 }

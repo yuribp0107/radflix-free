@@ -174,6 +174,7 @@ export default function App() {
       })
       .catch((err) => {
         if (!isMounted) return;
+        console.error("RadFlix Free auth error:", err?.code, err?.message, err);
         const msg = formatAuthSignInError(err);
         if (msg) setAuthError(msg);
       });
@@ -297,6 +298,7 @@ export default function App() {
         trackLogin();
       }
     } catch (err) {
+      console.error("RadFlix Free auth error:", err?.code, err?.message, err);
       if (shouldUseAuthRedirectFallback(err)) {
         try {
           if (queuedRef.current?.id) {
@@ -308,6 +310,12 @@ export default function App() {
           await signInWithRedirect(auth, googleProvider);
           return;
         } catch (redirectErr) {
+          console.error(
+            "RadFlix Free auth error:",
+            redirectErr?.code,
+            redirectErr?.message,
+            redirectErr
+          );
           setAuthError(formatAuthSignInError(redirectErr));
         }
       } else {
